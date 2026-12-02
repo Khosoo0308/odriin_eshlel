@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'data/quotes.dart';
+import 'screens/card_studio_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/saved_screen.dart';
 import 'screens/settings_screen.dart';
@@ -26,14 +28,14 @@ class QuoteApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: store,
-    builder: (context, _) => MaterialApp(
-      title: 'Өдрийн эшлэл',
-      debugShowCheckedModeBanner: false,
-      theme: buildTheme(store.darkMode),
-      home: Shell(store: store),
-    ),
-  );
+        listenable: store,
+        builder: (context, _) => MaterialApp(
+          title: 'Өдрийн эшлэл',
+          debugShowCheckedModeBanner: false,
+          theme: buildTheme(store.darkMode),
+          home: Shell(store: store),
+        ),
+      );
 }
 
 class Shell extends StatefulWidget {
@@ -51,6 +53,8 @@ class _ShellState extends State<Shell> {
   @override
   Widget build(BuildContext context) {
     final store = widget.store;
+    final todayQuote = quoteOfDay(DateTime.now(), store.selectedCategories);
+
     return Scaffold(
       body: SafeArea(
         child: ListenableBuilder(
@@ -58,6 +62,7 @@ class _ShellState extends State<Shell> {
           builder: (context, _) => switch (_tab) {
             0 => HomeScreen(store: store),
             1 => SavedScreen(store: store),
+            2 => CardStudioScreen(quote: todayQuote),
             _ => SettingsScreen(store: store),
           },
         ),
@@ -77,6 +82,11 @@ class _ShellState extends State<Shell> {
             icon: Icon(Icons.bookmark_border),
             selectedIcon: Icon(Icons.bookmark, color: accent),
             label: 'Хадгалсан',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.style_outlined),
+            selectedIcon: Icon(Icons.style, color: accent),
+            label: 'Карт студи',
           ),
           NavigationDestination(
             icon: Icon(Icons.tune),

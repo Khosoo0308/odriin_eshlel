@@ -13,7 +13,8 @@ class SettingsScreen extends StatelessWidget {
 
   Future<void> _toggleReminder(BuildContext context, bool on) async {
     if (on && !await Reminder.requestPermission()) {
-      if (context.mounted) showMessage(context, 'Энэ төхөөрөмж дээр мэдэгдлийн зөвшөөрөл алга');
+      if (context.mounted)
+        showMessage(context, 'Энэ төхөөрөмж дээр мэдэгдлийн зөвшөөрөл алга');
       return;
     }
     await store.setReminderOn(on);
@@ -23,7 +24,8 @@ class SettingsScreen extends StatelessWidget {
   Future<void> _pickTime(BuildContext context) async {
     final time = await showTimePicker(
       context: context,
-      initialTime: TimeOfDay(hour: store.reminderHour, minute: store.reminderMinute),
+      initialTime:
+          TimeOfDay(hour: store.reminderHour, minute: store.reminderMinute),
     );
     if (time == null) return;
     await store.setReminderTime(time.hour, time.minute);
@@ -54,7 +56,8 @@ class SettingsScreen extends StatelessWidget {
                 title: const Text('Илгээх цаг'),
                 trailing: FilledButton.tonal(
                   onPressed: () => _pickTime(context),
-                  child: Text('${two(store.reminderHour)}:${two(store.reminderMinute)}'),
+                  child: Text(
+                      '${two(store.reminderHour)}:${two(store.reminderMinute)}'),
                 ),
               ),
               ListTile(
@@ -88,12 +91,24 @@ class SettingsScreen extends StatelessWidget {
                 runSpacing: 8,
                 children: [
                   for (final c in categories)
-                    Pill(c, selected: store.selectedCategories.contains(c), onTap: () => store.toggleCategory(c)),
+                    Pill(c,
+                        selected: store.selectedCategories.contains(c),
+                        onTap: () => store.toggleCategory(c)),
                 ],
               ),
               TextButton(
-                onPressed: () => Navigator.push(
-                    context, MaterialPageRoute(builder: (_) => CategoryScreen(store: store))),
+                onPressed: () {
+                  final selected = store.selectedCategories.isNotEmpty
+                      ? store.selectedCategories.last
+                      : null;
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => CategoryScreen(
+                          store: store, initialCategory: selected),
+                    ),
+                  );
+                },
                 child: const Text('Сэдвээр эшлэл үзэх'),
               ),
             ],
