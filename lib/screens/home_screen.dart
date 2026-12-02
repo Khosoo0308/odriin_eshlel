@@ -47,14 +47,16 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       children: [
         PageTitle('${mnWeekday(now)} · ${mnDate(now)}', 'Өдрийн эшлэл'),
         FilledButton.tonal(
-          onPressed: () => Navigator.push(
-              context, MaterialPageRoute(builder: (_) => MoodScreen(store: store))),
+          onPressed: () => Navigator.push(context,
+              MaterialPageRoute(builder: (_) => MoodScreen(store: store))),
           child: const Text('Сэтгэл санаагаар эшлэл сонгох'),
         ),
         const SizedBox(height: 16),
         GestureDetector(
           onTap: () => Navigator.push(
-              context, MaterialPageRoute(builder: (_) => CardStudioScreen(quote: quote))),
+              context,
+              MaterialPageRoute(
+                  builder: (_) => CardStudioScreen(quote: quote))),
           child: Panel(
             padding: const EdgeInsets.all(28),
             child: Column(
@@ -62,12 +64,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               children: [
                 const Icon(Icons.format_quote, color: accent, size: 48),
                 const SizedBox(height: 12),
-                Text(quote.text, style: TextStyle(fontSize: 26 * store.textScale, height: 1.4)),
+                Text(quote.text,
+                    style:
+                        TextStyle(fontSize: 26 * store.textScale, height: 1.4)),
                 const SizedBox(height: 32),
                 Container(width: 48, height: 2, color: accent),
                 const SizedBox(height: 12),
                 Text(mnDate(now), style: Theme.of(context).textTheme.bodySmall),
-                Text(quote.author, style: const TextStyle(fontWeight: FontWeight.bold)),
+                Text(quote.author,
+                    style: const TextStyle(fontWeight: FontWeight.bold)),
               ],
             ),
           ),
@@ -83,9 +88,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             ),
             const SizedBox(width: 8),
             IconButton.filledTonal(
-                tooltip: 'Хуваалцах', onPressed: () => shareQuote(quote), icon: const Icon(Icons.ios_share)),
+                tooltip: 'Хуваалцах',
+                onPressed: () => shareQuote(quote),
+                icon: const Icon(Icons.ios_share)),
             IconButton.filledTonal(
-                tooltip: 'Хуулах', onPressed: () => copyQuote(context, quote), icon: const Icon(Icons.copy)),
+                tooltip: 'Хуулах',
+                onPressed: () => copyQuote(context, quote),
+                icon: const Icon(Icons.copy)),
           ],
         ),
       ],

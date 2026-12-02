@@ -23,22 +23,30 @@ class _SavedScreenState extends State<SavedScreen> {
     final store = widget.store;
     final saved = store.saved;
     final list = quotes
-        .where((q) => saved.containsKey(q.id) && (_filter == null || q.category == _filter))
+        .where((q) =>
+            saved.containsKey(q.id) &&
+            (_filter == null || q.category == _filter))
         .toList()
       ..sort((a, b) => saved[b.id]!.compareTo(saved[a.id]!));
 
     return ListView(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.symmetric(vertical: 20),
       children: [
-        const PageTitle('Таны цуглуулга', 'Хадгалсан'),
+        const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 20),
+          child: PageTitle('Таны цуглуулга', 'Хадгалсан'),
+        ),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Row(
             children: [
               for (final c in <String?>[null, ...categories])
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
-                  child: Pill(c ?? 'Бүгд', selected: _filter == c, onTap: () => setState(() => _filter = c)),
+                  child: Pill(c ?? 'Бүгд',
+                      selected: _filter == c,
+                      onTap: () => setState(() => _filter = c)),
                 ),
             ],
           ),
@@ -50,34 +58,43 @@ class _SavedScreenState extends State<SavedScreen> {
             child: Text('Хадгалсан эшлэл алга.', textAlign: TextAlign.center),
           ),
         for (final q in list)
-          GestureDetector(
-            onTap: () => Navigator.push(
-                context, MaterialPageRoute(builder: (_) => CardStudioScreen(quote: q))),
-            child: Panel(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(q.text, style: TextStyle(fontSize: 18 * store.textScale)),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(q.author, style: const TextStyle(fontWeight: FontWeight.bold)),
-                            Text(mnDate(saved[q.id]!), style: Theme.of(context).textTheme.bodySmall),
-                          ],
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: GestureDetector(
+              onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (_) => CardStudioScreen(quote: q))),
+              child: Panel(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(q.text,
+                        style: TextStyle(fontSize: 18 * store.textScale)),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(q.author,
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.bold)),
+                              Text(mnDate(saved[q.id]!),
+                                  style: Theme.of(context).textTheme.bodySmall),
+                            ],
+                          ),
                         ),
-                      ),
-                      IconButton(
-                        tooltip: 'Хасах',
-                        onPressed: () => store.toggleSaved(q),
-                        icon: const Icon(Icons.bookmark, color: accent),
-                      ),
-                    ],
-                  ),
-                ],
+                        IconButton(
+                          tooltip: 'Хасах',
+                          onPressed: () => store.toggleSaved(q),
+                          icon: const Icon(Icons.bookmark, color: accent),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
