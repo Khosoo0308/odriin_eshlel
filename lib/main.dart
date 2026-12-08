@@ -53,18 +53,23 @@ class _ShellState extends State<Shell> {
   @override
   Widget build(BuildContext context) {
     final store = widget.store;
-    final todayQuote = quoteOfDay(DateTime.now(), store.selectedCategories);
 
     return Scaffold(
       body: SafeArea(
         child: ListenableBuilder(
           listenable: store,
-          builder: (context, _) => switch (_tab) {
-            0 => HomeScreen(store: store),
-            1 => SavedScreen(store: store),
-            2 => CardStudioScreen(quote: todayQuote),
-            _ => SettingsScreen(store: store),
-          },
+          builder: (context, _) => IndexedStack(
+            index: _tab,
+            children: [
+              HomeScreen(store: store),
+              SavedScreen(store: store),
+              CardStudioScreen(
+                quote: quoteOfDay(DateTime.now(), store.selectedCategories),
+                textScale: store.textScale,
+              ),
+              SettingsScreen(store: store),
+            ],
+          ),
         ),
       ),
       bottomNavigationBar: NavigationBar(

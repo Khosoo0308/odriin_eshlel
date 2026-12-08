@@ -56,7 +56,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           onTap: () => Navigator.push(
               context,
               MaterialPageRoute(
-                  builder: (_) => CardStudioScreen(quote: quote))),
+                  builder: (_) => CardStudioScreen(
+                        quote: quote,
+                        textScale: store.textScale,
+                      ))),
           child: Panel(
             padding: const EdgeInsets.all(28),
             child: Column(

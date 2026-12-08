@@ -49,7 +49,10 @@ class _CategoryScreenState extends State<CategoryScreen> {
                   onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
-                          builder: (_) => CardStudioScreen(quote: q))),
+                          builder: (_) => CardStudioScreen(
+                                quote: q,
+                                textScale: widget.store.textScale,
+                              ))),
                   child: Panel(
                     child: Row(
                       children: [

@@ -22,10 +22,9 @@ class _SavedScreenState extends State<SavedScreen> {
   Widget build(BuildContext context) {
     final store = widget.store;
     final saved = store.saved;
-    final list = quotes
-        .where((q) =>
-            saved.containsKey(q.id) &&
-            (_filter == null || q.category == _filter))
+    final savedQuotes = quotes.where((q) => saved.containsKey(q.id));
+    final list = savedQuotes
+        .where((q) => _filter == null || q.category == _filter)
         .toList()
       ..sort((a, b) => saved[b.id]!.compareTo(saved[a.id]!));
 
@@ -53,9 +52,14 @@ class _SavedScreenState extends State<SavedScreen> {
         ),
         const SizedBox(height: 12),
         if (list.isEmpty)
-          const Padding(
-            padding: EdgeInsets.only(top: 80),
-            child: Text('Хадгалсан эшлэл алга.', textAlign: TextAlign.center),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 80, 20, 0),
+            child: Text(
+              savedQuotes.isEmpty
+                  ? 'Хадгалсан эшлэл алга.'
+                  : 'Энэ сэдвээр хадгалсан эшлэл алга.',
+              textAlign: TextAlign.center,
+            ),
           ),
         for (final q in list)
           Padding(
@@ -64,7 +68,10 @@ class _SavedScreenState extends State<SavedScreen> {
               onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute(
-                      builder: (_) => CardStudioScreen(quote: q))),
+                      builder: (_) => CardStudioScreen(
+                            quote: q,
+                            textScale: store.textScale,
+                          ))),
               child: Panel(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
