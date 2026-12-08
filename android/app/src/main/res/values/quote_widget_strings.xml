@@ -2,4 +2,6 @@
 <resources>
     <string name="quote_widget_title">Өдрийн эшлэл</string>
     <string name="quote_widget_open_app">Эшлэлээ харахын тулд аппыг нээнэ үү.</string>
+    <string name="quote_reminder_channel">Өдрийн сануулга</string>
+    <string name="quote_reminder_fallback">Өнөөдрийн эшлэл тань бэлэн боллоо.</string>
 </resources>

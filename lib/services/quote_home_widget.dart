@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 import '../data/quotes.dart';
 
 class QuoteHomeWidget {
-  static const _channel = MethodChannel('odriin_eshlel/quote_widget');
+  static const _channel = MethodChannel('odriin_eshlel/daily_quote');
 
   static Future<void> sync(Set<String> selectedCategories) async {
     if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;

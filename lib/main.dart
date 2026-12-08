@@ -13,6 +13,7 @@ import 'theme.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final store = await Store.open();
+  await QuoteHomeWidget.sync(store.selectedCategories);
   try {
     await Reminder.init();
     await Reminder.sync(store);
@@ -20,7 +21,6 @@ Future<void> main() async {
     debugPrint('Сануулга эхлүүлж чадсангүй: $e');
   }
   runApp(QuoteApp(store: store));
-  await QuoteHomeWidget.sync(store.selectedCategories);
 }
 
 class QuoteApp extends StatelessWidget {

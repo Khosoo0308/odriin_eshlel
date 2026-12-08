@@ -7,8 +7,6 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.widget.RemoteViews
-import org.json.JSONArray
-import java.time.LocalDate
 
 class DailyQuoteWidget : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, widgetIds: IntArray) {
@@ -16,12 +14,7 @@ class DailyQuoteWidget : AppWidgetProvider() {
     }
 
     companion object {
-        private const val PREFERENCES = "daily_quote_widget"
-        private const val QUOTES = "quotes"
-
-        fun sync(context: Context, quotes: String) {
-            context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
-                .edit().putString(QUOTES, quotes).apply()
+        fun refresh(context: Context) {
             val manager = AppWidgetManager.getInstance(context)
             val provider = ComponentName(context, DailyQuoteWidget::class.java)
             val widgetIds = manager.getAppWidgetIds(provider)
@@ -31,16 +24,7 @@ class DailyQuoteWidget : AppWidgetProvider() {
         }
 
         private fun render(context: Context): RemoteViews {
-            val saved = context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
-                .getString(QUOTES, "[]")
-            val quotes = JSONArray(saved ?: "[]")
-            val quote = if (quotes.length() > 0) {
-                // Match Dart's daily quote index based on the local calendar date.
-                val index = Math.floorMod(LocalDate.now().toEpochDay(), quotes.length().toLong())
-                quotes.getJSONObject(index.toInt())
-            } else {
-                null
-            }
+            val quote = DailyQuoteData.today(context)
             val openApp = PendingIntent.getActivity(
                 context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
             )
