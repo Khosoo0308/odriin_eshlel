@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/quotes.dart';
+import '../services/quote_home_widget.dart';
 import '../services/reminder.dart';
 import '../services/store.dart';
 import '../widgets.dart';
@@ -93,7 +94,10 @@ class SettingsScreen extends StatelessWidget {
                   for (final c in categories)
                     Pill(c,
                         selected: store.selectedCategories.contains(c),
-                        onTap: () => store.toggleCategory(c)),
+                        onTap: () async {
+                          await store.toggleCategory(c);
+                          await QuoteHomeWidget.sync(store.selectedCategories);
+                        }),
                 ],
               ),
               TextButton(

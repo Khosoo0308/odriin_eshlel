@@ -5,6 +5,7 @@ import 'screens/card_studio_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/saved_screen.dart';
 import 'screens/settings_screen.dart';
+import 'services/quote_home_widget.dart';
 import 'services/reminder.dart';
 import 'services/store.dart';
 import 'theme.dart';
@@ -19,6 +20,7 @@ Future<void> main() async {
     debugPrint('Сануулга эхлүүлж чадсангүй: $e');
   }
   runApp(QuoteApp(store: store));
+  await QuoteHomeWidget.sync(store.selectedCategories);
 }
 
 class QuoteApp extends StatelessWidget {
