@@ -8,9 +8,10 @@ import 'card_studio_screen.dart';
 import 'mood_screen.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, required this.store});
+  const HomeScreen({super.key, required this.store, required this.onSearch});
 
   final Store store;
+  final VoidCallback onSearch;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -45,7 +46,22 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        PageTitle('${mnWeekday(now)} · ${mnDate(now)}', 'Өдрийн эшлэл'),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: PageTitle(
+                '${mnWeekday(now)} · ${mnDate(now)}',
+                'Өдрийн эшлэл',
+              ),
+            ),
+            IconButton.filledTonal(
+              tooltip: 'Эшлэл хайх',
+              onPressed: widget.onSearch,
+              icon: const Icon(Icons.search),
+            ),
+          ],
+        ),
         FilledButton.tonal(
           onPressed: () => Navigator.push(context,
               MaterialPageRoute(builder: (_) => MoodScreen(store: store))),

@@ -15,12 +15,11 @@ class Panel extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         width: double.infinity,
         margin: const EdgeInsets.only(bottom: 12),
-        padding: padding,
-        decoration: BoxDecoration(
+        child: Material(
           color: Theme.of(context).colorScheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(20),
+          child: Padding(padding: padding, child: child),
         ),
-        child: child,
       );
 }
 
