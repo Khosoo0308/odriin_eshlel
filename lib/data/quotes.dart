@@ -49,10 +49,14 @@ const quotes = <Quote>[
   Quote(15, 'Эрдэмт хүн даруу, эрдэнэт уул дүнхүү.', _p, 'Мэргэн ухаан', ['Баярласан', 'Тайван']),
 ];
 
+List<Quote> dailyQuotePool(Set<String> selected) {
+  final pool = quotes.where((q) => selected.contains(q.category)).toList();
+  return pool.isEmpty ? quotes : pool;
+}
+
 /// Тухайн өдрийн эшлэл: нэг өдрийн турш ижил, дараагийн өдөр солигдоно.
 Quote quoteOfDay(DateTime date, Set<String> selected) {
-  var pool = quotes.where((q) => selected.contains(q.category)).toList();
-  if (pool.isEmpty) pool = quotes;
+  final pool = dailyQuotePool(selected);
   final day = DateTime.utc(date.year, date.month, date.day).millisecondsSinceEpoch ~/ Duration.millisecondsPerDay;
   return pool[day % pool.length];
 }

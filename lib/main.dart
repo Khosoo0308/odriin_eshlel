@@ -4,7 +4,9 @@ import 'data/quotes.dart';
 import 'screens/card_studio_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/saved_screen.dart';
+import 'screens/search_screen.dart';
 import 'screens/settings_screen.dart';
+import 'services/quote_home_widget.dart';
 import 'services/reminder.dart';
 import 'services/store.dart';
 import 'theme.dart';
@@ -12,6 +14,7 @@ import 'theme.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final store = await Store.open();
+  await QuoteHomeWidget.sync(store.selectedCategories);
   try {
     await Reminder.init();
     await Reminder.sync(store);
@@ -49,27 +52,54 @@ class Shell extends StatefulWidget {
 
 class _ShellState extends State<Shell> {
   int _tab = 0;
+  bool _searchOpen = false;
+
+  void _closeSearch() => setState(() => _searchOpen = false);
 
   @override
   Widget build(BuildContext context) {
     final store = widget.store;
-    final todayQuote = quoteOfDay(DateTime.now(), store.selectedCategories);
+    final showingSearch = _tab == 0 && _searchOpen;
 
     return Scaffold(
       body: SafeArea(
         child: ListenableBuilder(
           listenable: store,
-          builder: (context, _) => switch (_tab) {
-            0 => HomeScreen(store: store),
-            1 => SavedScreen(store: store),
-            2 => CardStudioScreen(quote: todayQuote),
-            _ => SettingsScreen(store: store),
-          },
+          builder: (context, _) => IndexedStack(
+            index: showingSearch ? 4 : _tab,
+            children: [
+              ExcludeFocus(
+                excluding: _tab != 0 || showingSearch,
+                child: HomeScreen(
+                  store: store,
+                  onSearch: () => setState(() => _searchOpen = true),
+                ),
+              ),
+              SavedScreen(store: store),
+              CardStudioScreen(
+                quote: quoteOfDay(DateTime.now(), store.selectedCategories),
+                textScale: store.textScale,
+              ),
+              SettingsScreen(store: store),
+              if (_searchOpen)
+                ExcludeFocus(
+                  excluding: !showingSearch,
+                  child: SearchScreen(
+                    store: store,
+                    active: showingSearch,
+                    onClose: _closeSearch,
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
-        onDestinationSelected: (i) => setState(() => _tab = i),
+        onDestinationSelected: (i) {
+          FocusManager.instance.primaryFocus?.unfocus();
+          setState(() => _tab = i);
+        },
         backgroundColor: Theme.of(context).colorScheme.surface,
         indicatorColor: Colors.transparent,
         destinations: const [

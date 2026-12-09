@@ -27,9 +27,14 @@ const _styles = [
 ];
 
 class CardStudioScreen extends StatefulWidget {
-  const CardStudioScreen({super.key, required this.quote});
+  const CardStudioScreen({
+    super.key,
+    required this.quote,
+    required this.textScale,
+  });
 
   final Quote quote;
+  final double textScale;
 
   @override
   State<CardStudioScreen> createState() => _CardStudioScreenState();
@@ -84,7 +89,14 @@ class _CardStudioScreenState extends State<CardStudioScreen> {
                 children: [
                   Icon(Icons.format_quote, color: style.mark, size: 48),
                   const SizedBox(height: 24),
-                  Text(widget.quote.text, style: TextStyle(fontSize: 24, height: 1.4, color: style.text)),
+                  Text(
+                    widget.quote.text,
+                    style: TextStyle(
+                      fontSize: 24 * widget.textScale,
+                      height: 1.4,
+                      color: style.text,
+                    ),
+                  ),
                   const SizedBox(height: 16),
                   Text(widget.quote.author, style: TextStyle(color: style.text)),
                   const SizedBox(height: 40),

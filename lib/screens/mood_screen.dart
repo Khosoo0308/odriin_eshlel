@@ -69,7 +69,14 @@ class _MoodScreenState extends State<MoodScreen> {
             ),
             FilledButton(
               onPressed: () => Navigator.push(
-                  context, MaterialPageRoute(builder: (_) => CardStudioScreen(quote: quote))),
+                context,
+                MaterialPageRoute(
+                  builder: (_) => CardStudioScreen(
+                    quote: quote,
+                    textScale: widget.store.textScale,
+                  ),
+                ),
+              ),
               child: const Text('Карт болгон загварчлах'),
             ),
             const SizedBox(height: 8),
